@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Ismael Diarra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1e293b;
+            --primary-blue: #0284c7;
+            --light-blue: #e0f2fe;
+            --accent-blue: #7dd3fc;
+            --text-dark: #334155;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cv-container {
+            background-color: white;
+            width: 100%;
+            max-width: 850px;
+            min-height: 1100px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        /* --- Formas Diagonales Estilizadas --- */
+        .diagonal-bg-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
+            z-index: 1;
+        }
+
+        .diagonal-bg-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 255px;
+            background-color: var(--accent-blue);
+            clip-path: polygon(0 0, 100% 0, 100% 73%, 0% 103%);
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* --- Cabecera --- */
+        .header {
+            position: relative;
+            z-index: 2;
+            padding: 40px 50px 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 200px;
+            color: white;
+        }
+
+        .header-text h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .header-text p {
+            font-size: 1.1rem;
+            color: var(--light-blue);
+            font-weight: 300;
+        }
+
+        /* Marco de la Foto de Perfil */
+        .profile-photo-frame {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid white;
+            background-color: var(--light-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Para cuando metas tu foto, el estilo ya está listo */
+        .profile-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-photo-frame i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+        }
+
+        /* --- Contenedor de Información de Contacto --- */
+        .contact-bar {
+            position: relative;
+            z-index: 2;
+            margin: 20px 50px 30px 50px;
+            background: var(--bg-light);
+            padding: 15px 20px;
+            border-radius: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            border-left: 5px solid var(--primary-blue);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .contact-item {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .contact-item i {
+            color: var(--primary-blue);
+        }
+
+        /* --- Cuerpo del CV --- */
+        .main-content {
+            padding: 0 50px 50px 50px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--light-blue);
+            padding-bottom: 5px;
+        }
+
+        .section-title i {
+            color: var(--primary-blue);
+        }
+
+        .profile-text {
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        /* Estilos de Educación y Experiencia */
+        .edu-item {
+            margin-bottom: 15px;
+        }
+
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .edu-place {
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .edu-details {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Grid para Habilidades e Idiomas */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .skills-list, .soft-skills-list {
+            list-style: none;
+        }
+
+        .skills-list li, .soft-skills-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .skills-list li::before, .soft-skills-list li::before {
+            content: "■";
+            color: var(--primary-blue);
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+            top: 2px;
+        }
+
+        .skills-list strong, .soft-skills-list strong {
+            color: var(--primary-dark);
+        }
+
+        .skills-list p, .soft-skills-list p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bg-light);
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--accent-blue);
+        }
+
+        .info-add-box {
+            background: linear-gradient(90deg, var(--light-blue) 0%, transparent 100%);
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        /* Ajustes de impresión */
+        @media print {
+            body {
+                padding: 0;
+                background-color: white;
+            }
+            .cv-container {
+                box-shadow: none;
+            }
+            .diagonal-bg-top, .diagonal-bg-accent {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+        <!-- Fondos Diagonales -->
+        <div class="diagonal-bg-accent"></div>
+        <div class="diagonal-bg-top"></div>
+
+        <!-- Cabecera -->
+        <header class="header">
+            <div class="header-text">
+                <h1>Ismael Diarra</h1>
+                <p>Graduado en Bachillerato Científico-Tecnológico</p>
+            </div>
+            
+            <!-- Marco de foto vacío, listo para insertar tag <img> -->
+            <div class="profile-photo-frame">
+                <!-- Cuando tengas tu foto, borra el icono de abajo y descomenta la siguiente línea: -->
+                <!-- <img src="tu-foto.jpg" alt="Ismael Diarra"> -->
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </header>
+
+        <!-- Barra de Contacto -->
+        <div class="contact-bar">
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i> Benetússer, Valencia
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i> 679 77 54 16
+            </div>
+            <a href="mailto:ismaeldiarralopez2007@gmail.com" class="contact-item">
+                <i class="fa-solid fa-envelope"></i> ismaeldiarralopez2007@gmail.com
+            </a>
+            <a href="https://linkedin.com/in/ismael-diarra-222274413/" target="_blank" class="contact-item">
+                <i class="fa-brands fa-linkedin"></i> linkedin.com/in/ismael-diarra
+            </a>
+        </div>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            
+            <!-- Perfil Profesional -->
+            <section class="section">
+                <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Perfil Profesional</h2>
+                <p class="profile-text">
+                    Graduado en Bachillerato Científico-Tecnológico de 18 años y estudiante de 1er año de DAW, con una sólida base académica en resolución de problemas, pensamiento lógico y herramientas tecnológicas. Me considero una persona proactiva, con gran facilidad para el aprendizaje rápido y una excelente disposición para el trabajo en equipo. Busco mi primera oportunidad laboral para aportar mi motivación, responsabilidad y compromiso, con un gran interés en desarrollarme y adquirir experiencia práctica en un entorno profesional dinámico.
+                </p>
+            </section>
+
+            <!-- Educación -->
+            <section class="section">
+                <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Educación</h2>
+                <div class="edu-item">
+                    <div class="edu-header">
+                        <span>Bachillerato Científico-Tecnológico</span>
+                        <span>Graduación: 2025</span>
+                    </div>
+                    <div class="edu-place">IES Maria Carbonell, Benetússer</div>
+                    <p class="edu-details">
+                        <strong>Competencias clave adquiridas:</strong> Desarrollo de proyectos académicos, razonamiento lógico-matemático, análisis de datos y trabajo en equipo bajo presión de exámenes y plazos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Habilidades Técnicas y Soft Skills en 2 columnas -->
+            <div class="grid-2col">
+                
+                <!-- Habilidades Técnicas -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-gear"></i> Habilidades Técnicas</h2>
+                    <ul class="skills-list">
+                        <li>
+                            <strong>Informática y Tecnología:</strong>
+                            <p>Manejo de herramientas de ofimática (Microsoft Office) y herramientas enfocadas a proyectos relacionados con informática como GitHub.</p>
+                        </li>
+                        <li>
+                            <strong>Pensamiento Analítico:</strong>
+                            <p>Capacidad para el análisis, la resolución de problemas técnicos y una estricta atención al detalle.</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Competencias Personales -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-user-check"></i> Competencias Personales</h2>
+                    <ul class="soft-skills-list">
+                        <li>
+                            <strong>Capacidad de aprendizaje:</strong>
+                            <p>Alta adaptabilidad para absorber nuevos procesos y metodologías de trabajo rápidamente.</p>
+                        </li>
+                        <li>
+                            <strong>Responsabilidad y puntualidad:</strong>
+                            <p>Compromiso demostrado con los objetivos académicos y horarios establecidos.</p>
+                        </li>
+                        <li>
+                            <strong>Trabajo en equipo:</strong>
+                            <p>Facilidad para cooperar con compañeros en la consecución de metas comunes.</p>
+                        </li>
+                        <li>
+                            <strong>Comunicación eficaz:</strong>
+                            <p>Capacidad para transmitir ideas de forma clara y estructurada.</p>
+                        </li>
+                    </ul>
+                </section>
+
+            </div>
+
+            <!-- Idiomas e Info Adicional -->
+            <div class="grid-2col">
+                
+                <section class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-language"></i> Idiomas</h2>
+                    <div class="lang-item">
+                        <strong>Español</strong>
+                        <span>Nativo / Bilingüe</span>
+                    </div>
+                    <div class="lang-item">
+                        <strong>Inglés</strong>
+                        <span>Nivel B2</span>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-circle-info"></i> Información Adicional</h2>
+                    <div class="info-add-box">
+                        <p><strong>Disponibilidad:</strong> Inmediata</p>
+                        <p><strong>Preferencia de Jornada:</strong> Sin preferencia / Completa o parcial</p>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
